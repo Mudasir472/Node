@@ -67,9 +67,39 @@ app.post("/students", (req, res) => {
     res.status(201).json(newStudent);
 })
 // Update student
+app.put("/students/:id", (req, res) => {
+    const studentId = Number(req.params.id);
+    const student = students.find(s => s.id === studentId);
+    if (!student) {
+        return res.status(404).json({ message: "Student not found" });
+    }
+    const { name, courseId } = req.body;
+    if (!name || !courseId) {
+        return res.status(400).json({ message: "Name and courseId are required" });
+    }
+    const courseExists = courses.some(c => c.id === courseId);
+    if (!courseExists) {
+        return res.status(400).json({ message: "Invalid courseId" });
+    }
+    students = students.map(s => s.id === studentId ? { ...s, name, courseId } : s);
+    res.status(200).json({ message: "Student updated successfully" });
+});
 // Delete student
-
+app.delete("/students/:id", (req, res) => {
+    const studentId = Number(req.params.id);
+    const student = students.find(s => s.id === studentId);
+    if (!student) {
+        return res.status(404).json({ message: "Student not found" });
+    }
+    students = students.filter(s => s.id !== studentId);
+    res.status(200).json({ message: "Student deleted successfully" });
+});
 // Get Students of Particular Course
+app.get("/students/course/:courseId", (req, res) => {
+    const courseId = Number(req.params.courseId);
+    const courseStudents = students.filter(s => s.courseId === courseId);
+    res.status(200).json(courseStudents);
+});
 
 const port = 8000;
 app.listen(port, () => {
