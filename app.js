@@ -1,3 +1,4 @@
+
 const express = require("express");
 const app = express();
 app.use(express.json())
@@ -6,57 +7,70 @@ app.get("/", (req, res) => {
     res.send("I am at Root")
 })
 
-// RESTFUL APIs
-
-// GET POST PUT DELETE
-// CRUD OPNS
-
-// READ
-let users = [
-    { id: 1, name: "PU", email: "pu@gmail.com" },
-    { id: 2, name: "muntazir", email: "mun@gmail.com" }
+let courses = [
+    { id: 1, name: "MERN", duration: "3 months" },
+    { id: 2, name: "Cyber Security", duration: "2 months" }
 ]
-
-app.get("/users", (req, res) => {
-    res.json({ message: "Getting all the data of users", users })
+let students = [
+    { id: 1, name: "Amit", courseId: 1 },
+    { id: 2, name: "Muddu", courseId: 2 },
+    { id: 3, name: "Hina", courseId: 1 }
+]
+// Tasks
+// Get All Courses
+app.get("/courses", (req, res) => {
+    res.status(200).json(courses);
 });
-app.get("/users/:id", (req, res) => {
-    const id = Number(req.params.id)
-    const currUser = users.find((u) => u.id === id)
 
-    if (!currUser) {
-        res.json({ message: "User not found" })
+// Get Single Course
+app.get("/courses/:id", (req, res) => {
+    const courseId = Number(req.params.id);
+    const course = courses.find(c => c.id === courseId);
+    if (!course) {
+        return res.status(404).json({ message: "Course not found" });
     }
-    res.json({ message: "User", currUser })
-})
-// CREATE
-app.post("/users", (req, res) => {
-    const { name, email } = req.body
-    users.push({ id: users.length + 1, name, email })
-    res.json({ message: "User created success", users })
-})
-// UPDATE
-app.put("/users/:id", (req, res) => {
-    const id = Number(req.params.id)
-    const { name, email } = req.body;
-    const currUser = users.find((u) => u.id === id)
-    if (!currUser) {
-        res.json({ message: "User not found" })
-    }
-    currUser.name = name;
-    currUser.email = email
-    res.json({ message: "User updated success", users })
+    res.status(200).json(course);
 });
-// DELETE
-app.delete("/users/:id", (req, res) => {
-    const id = Number(req.params.id)
-    const currUser = users.find((u) => u.id === id)
-    users = users.filter((u) => u.id !== id)
-    if (!currUser) {
-        res.json({ message: "User not found" })
+// Add new course
+app.post("/courses", (req, res) => {
+    const { name, duration } = req.body;
+    if (!name || !duration) {
+        return res.status(400).json({ message: "Name and duration are required" });
     }
-    res.json({ message: "Delete success", users })
+    const newCourse = {
+        id: courses.length + 1,
+        name,
+        duration
+    };
+    courses.push(newCourse);
+    res.status(201).json(newCourse);
+});
+// Students APIs
+// Get All Students
+// Get Student By ID
+// Add student
+app.post("/students", (req, res) => {
+    const { name, courseId } = req.body;
+    if (!name || !courseId) {
+        return res.status(400).json({ message: "Name and courseId are required" });
+    }
+    const courseExists = courses.some(c => c.id === courseId);
+    if (!courseExists) {
+        return res.status(400).json({ message: "Invalid courseId" });
+    }
+    const newStudent = {
+        id: students.length + 1,
+        name,
+        courseId
+    };
+    students.push(newStudent);
+    res.status(201).json(newStudent);
 })
+// Update student
+// Delete student
+
+// Get Students of Particular Course
+
 const port = 8000;
 app.listen(port, () => {
     console.log(`Listening at port ${port}`);
