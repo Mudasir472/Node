@@ -1,6 +1,5 @@
 
 // Express application setup
-
 const express = require('express');
 const app = express();
 app.use(express.json())
@@ -8,6 +7,23 @@ app.use(express.json())
 app.get('/', (req, res) => {
     res.send(`<h1>Welcome to the Express Application!</h1>`);
 });
+
+let users = [
+    { id: 1, name: "Rahul", email: "rahul@gmail.com" },
+    { id: 2, name: "Ankit", email: "ankit@gmail.com" }
+];
+// Routing examples
+app.get("/fruits", (req, res) => {
+    res.send(`<h1>Fruits page</h1>
+        ${['Apple', 'Mango', 'Banana'].join(', ')}
+        `);
+})
+app.get("/players", (req, res) => {
+    const obj = { name: 'Virat Kohli', team: 'India' };
+    res.send(`<h1>Players page</h1>
+        ${obj}
+        `);
+})
 
 // Path parameter example
 app.get("/insta/:username", (req, res) => {
