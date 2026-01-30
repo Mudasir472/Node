@@ -1,120 +1,81 @@
-
 // Express application setup
 const express = require('express');
+const monoose = require('mongoose');
 const app = express();
 app.use(express.json())
 
-const mongoose = require('mongoose');
-
-app.get('/', (req, res) => {
-    res.send(`<h1>Welcome to the Express Application!</h1>`);
-});
-
-// MongoDB connection
-// getting-started.js
-
+// MongoDB connection setup
 main()
     .then(() => console.log('Connected to MongoDB'))
     .catch(err => console.log(err));
-
 async function main() {
-    await mongoose.connect('mongodb://127.0.0.1:27017/AIDB');
-
+    await monoose.connect('mongodb://127.0.0.1:27017/school')
 }
-// Schema and Model definition
-const { Schema } = mongoose;
 
-const aidsSchema = new Schema({
+// Schemas
+const { Schema } = monoose;
+const studentsSchema = new Schema({
     name: String,
+    age: Number,
     email: String,
-    phone: Number,
-    address: String
+    cgpa: Number
 });
-const AIDS = mongoose.model('AIDS', aidsSchema);
-// CRUD operations
+const Student = monoose.model('Student', studentsSchema);
 
-// Create
-// AIDS.insertOne({
-//     name: "John Doe",
-//     email: "john.doe@example.com",
-//     phone: 1234567890,
-//     address: "123 Main St, City, Country"
-// }).then((res)=>{
-//     console.log("Document Inserted:", res);
+// const newStudent = new Student({
+//     name: 'John Doe',
+//     age: 20,
+//     email: 'john.doe@example.com',
+//     cgpa: 3.5
 // })
-// .catch((err)=>{
-//     console.log("Insertion Error:", err);
-// });
+// newStudent.save();
 
-// AIDS.insertMany([
+// Student.insertOne({
+//     name: 'Jane Smith',
+//     age: 22,
+//     email: 'jane.smith@example.com',
+//     cgpa: 3.8
+// })
+//     .then((res) => console.log('Student inserted', res))
+//     .catch(err => console.log(err));
+// Student.insertMany([
 //     {
-//         name: "Alice Smith",
-//         email: "alice.smith@example.com",
-//         phone: 9876543210,
-//         address: "456 Oak Ave, Town, Country"
-//     },{
-//         name: "Bob Johnson",
-//         email: "bob.johnson@example.com",
-//         phone: 5551234567,
-//         address: "789 Pine St, Village, Country"
+//         name: 'Alice Johnson',
+//         age: 21,
+//         email: 'alice@gmail.com',
+//         cgpa: 4.9
+//     },
+//     {
+//         name: 'Bob Brown',
+//         age: 23,
+//         email: 'bob@gmail.com',
+//         cgpa: 3.2
 //     }
 // ])
-// .then((res)=>{
-//     console.log("Documents Inserted:", res);
-// })
-// .catch((err)=>{
-//     console.log("Insertion Error:", err);
-// });
+//     .then((res) => { console.log('Students inserted', res) })
+//     .catch(err => console.log(err));
+
+// Student.find({}).then((res) => {
+//     console.log(res)
+// }).catch((err) => { console.log(err) })
+// Student.findById('697c3a17acc5e97169cc9295')
+//     .then((res) => console.log(res))
+//     .catch((err) => console.log(err))
+
+// Student.updateOne({ name: "Bob Brown" }, {
+//     age: 32, cgpa: 4.3
+// }, { new: true })
+//     .then((res) => console.log("Updated Success", res))
+//     .catch((err) => console.log(err))
 
 
-// Read
-// AIDS.find({ _id:"69731f9790b07d497cbae7ab"}).then((res)=>{
-//     console.log("Documents Found:", res);
-// })
-// .catch((err)=>{
-//     console.log("Find Error:", err);
-// });
 
-// AIDS.findById("69731f9790b07d497cbae7ab").then((res)=>{
-//     console.log("Document Found:", res);
-// })
-// .catch((err)=>{
-//     console.log("Find Error:", err);
-// });
-
-
-// AIDS.findOneAndUpdate({ name:"Alice Smith"}, {
-//     email: "alice.smith@UPDATETwiceexample.com",
-//     phone: 9876543210,
-//     address: "456 Oak Ave, Town, iNIDA"
-// },{ new: true }).then((res)=>{
-//     console.log("Document Updated:", res);
-// })
-// .catch((err)=>{
-//     console.log("Update Error:", err);
-// });
-// AIDS.findByIdAndUpdate("69731f9790b07d497cbae7aa", {
-//     email: "alice.smit@gmail.com"
-// },{ new: true }).then((res)=>{
-//     console.log("Document Updated:", res);
-// })
-// .catch((err)=>{
-//     console.log("Update Error:", err);
-// });
-
-// AIDS.findOneAndDelete({ name:"Bob Johnson"}).then((res)=>{
-//     console.log("Document Deleted:", res);
-// })
-// .catch((err)=>{
-//     console.log("Delete Error:", err);
-// });
-
-AIDS.findByIdAndDelete("69731f9790b07d497cbae7ac").then((res)=>{
-    console.log("Document Deleted:", res);
-})
-.catch((err)=>{
-    console.log("Delete Error:", err);
-});
+const delData = async () => {
+    await Student.deleteOne({ name: "Jane Smith" })
+        .then((res) => console.log(res))
+        .catch((err) => console.log(err))
+}
+delData()
 
 
 // Start the server

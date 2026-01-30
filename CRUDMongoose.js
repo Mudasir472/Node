@@ -19,7 +19,6 @@ main()
 
 async function main() {
     await mongoose.connect('mongodb://127.0.0.1:27017/AIDB');
-
 }
 // Schema and Model definition
 const { Schema } = mongoose;
@@ -109,12 +108,12 @@ const AIDS = mongoose.model('AIDS', aidsSchema);
 //     console.log("Delete Error:", err);
 // });
 
-AIDS.findByIdAndDelete("69731f9790b07d497cbae7ac").then((res)=>{
+AIDS.findByIdAndDelete("69731f9790b07d497cbae7ac").then((res) => {
     console.log("Document Deleted:", res);
 })
-.catch((err)=>{
-    console.log("Delete Error:", err);
-});
+    .catch((err) => {
+        console.log("Delete Error:", err);
+    });
 
 
 // Start the server
